@@ -1,8 +1,7 @@
 # Contributing
 
 This repository follows [MAME's own practice for contributions](https://docs.mamedev.org/contributing/index.html),
-because its drivers are meant to go upstream and a change that would not pass there is a change
-made twice. What follows is that practice, narrowed to this tree.
+because its drivers are MAME drivers and are kept as MAME would review them. What follows is that practice, narrowed to this tree.
 
 ## Reporting a fault
 
@@ -25,20 +24,19 @@ Questions and support are not issues.
 ## Proposing a change
 
 - **One topic per pull request.** A driver fix, a hardware fact, a tool: each on its own, so each
-  can be judged, reverted or taken upstream alone.
+  can be judged or reverted alone.
 - **Build it and run it.** `make setup` builds the two binaries. A driver change is also built
   once with `DEBUG=1`, as MAME asks, so its assertions compile and do not trigger:
   `(cd upstream && make SUBTARGET=wheelfir SOURCES=src/mame/tch/wheelfir.cpp REGENIE=1 DEBUG=1 -j8)` builds
   `upstream/wheelfird`, which runs the set as `upstream/wheelfird -rompath run/mame_roms wheelfir`.
   Watch the change working on the set it is about.
-- **Run the checks.** Once `make setup` has run, `make check` runs the linters, the tests, the documentation against its data
-  and the patches against `upstream/`; `make check-all` adds the visual goldens (captured frames compared byte for byte against the
+- **Run the checks.** Once `make setup` has run, `make check` runs the linters, the tests, and the documentation against its data; `make check-all` adds the visual goldens (captured frames compared byte for byte against the
   checked-in PNGs, `goldens/README.md`) and the save-state check.
   A golden that turns red is information about the change: say in the description which ones moved
   and why.
-- **A driver change travels as its patch.** `upstream/` is not committed; `make patch` exports the
-  driver into `patches/`, and `scripts/export-patch.sh --check` refuses a driver that diverges from
-  its patch.
+- **A driver change goes to the MAME fork.** The drivers live in
+  [Optimiza/mame](https://github.com/Optimiza/mame), branch `scry`: the change is proposed there,
+  and this repository moves `MAME_PINNED_COMMIT` to take it.
 - **A hardware fact goes into `hardware/*.yaml` first**, with its evidence, and `make hw-docs`
   projects it into the documentation; the generated blocks are never edited by hand.
 - **Describe it.** A one-line title and a description that says what the change does and why;

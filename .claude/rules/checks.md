@@ -4,7 +4,6 @@ paths:
   - "tests/**"
   - "Makefile"
   - "pyproject.toml"
-  - "patches/**"
   - "upstream/src/mame/tch/**"
   - "docs/**"
   - "hardware/games.yaml"
@@ -19,11 +18,11 @@ paths:
 ## What to run
 
 - `make check` before a pull request, once `make setup` has run: lint (ruff, mypy, shellcheck), the
-  tests, the documentation against its data, the patches against `upstream/`. `make check-all` adds
+  tests, the documentation against its data. `make check-all` adds
   every golden and the save-state check, which boot MAME.
 - GitHub Actions (`.github/workflows/check.yml`) runs `make lint` and `make test` on every push
   to `main` and every pull request: the part of `make check` that needs neither MAME nor the
-  romsets. The documents and the patches are checked against `upstream/`, so they stay local.
+  romsets. The documents are checked against `upstream/`, so they stay local.
 - While investigating one game, its own gate only (`goldens-family.sh verify <set>`, or
   `make verify` for Radical Enduro); the whole family when the fix closes.
 - A change to `hardware/*.yaml` or a document cannot move a golden: `make hw-docs` and
@@ -57,7 +56,7 @@ it.
   (`CLAUDE.local.md`), and `CONTRIBUTING.md` asks for AI assistance to be disclosed. They are
   impersonal in everything else.
 - The exceptions, no wider than their words:
-  1. The two drivers (`wheelfir.cpp`, `rltennis.cpp`, and so the patches): the
+  1. The two drivers (`wheelfir.cpp`, `rltennis.cpp`, in the MAME fork): the
      `copyright-holders` line, because MAME attributes a driver to whoever wrote it, and the
      attribution block of each header, verbatim: `Original driver by Tomasz Slanina.`, then one
      sentence on what this repository did to that driver, ending `by Marcos Hernández, in
@@ -71,5 +70,4 @@ it.
      the boards.
   4. The credits the sources carry: the teams that sign their ROMs, the board photographers
      recreativas.org credits, and the technical source MAME's Reality Tennis driver credits.
-- `upstream/` and the romsets are never committed; `patches/` is the only part of a driver change
-  that travels.
+- `upstream/` and the romsets are never committed; a driver change is committed in the MAME fork.

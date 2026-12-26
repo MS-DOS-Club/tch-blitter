@@ -7,12 +7,10 @@ Python runs with `uv run scripts/<name>.py`, and every MAME launch goes through 
 
 | script | what it does |
 |--------|--------------|
-| `setup-mame.sh` | `make setup`: clones MAME at the pin into `upstream/`, applies `patches/`, builds `wheelfir` and `rltennis`, builds radendurh's ROM; `--doctor` (`make doctor`) says what this machine is missing |
+| `setup-mame.sh` | `make setup`: clones our MAME fork at the pin into `upstream/`, builds `wheelfir` and `rltennis`, builds radendurh's ROM; `--doctor` (`make doctor`) says what this machine is missing |
 | `radendur-session.sh` | `make play`, `fast`, `debug` (gdbstub) and `stop` for Radical Enduro |
 | `build-and-run.sh` | `make ref SET=<set>`: builds a sibling's binary if needed and opens it |
 | `radendurh.py` | `make radendurh`: builds radendurh's maincpu ROM from the verified dump and the patch table `hardware/radendurh.yaml`, the zip and the flat image `rom_check` compares; `--check` says whether the zip is current |
-| `export-patch.sh` | `make patch`: writes the driver changes in `upstream/` into `patches/`; `--check` says whether they still match |
-| `verify-patches.sh` | the patches rebuild `upstream/`'s changes on a clean tree at the pin |
 | `verify-romset.sh <set>` | a romset against its driver's `ROM_START` |
 | `radendur-goldens.sh` | `make verify` / `make goldens`: Radical Enduro's goldens (boot, race start, desert race) |
 | `goldens-family.sh` | `make verify-family` / `make bless-family`: the siblings' goldens, the frames in each `goldens/<set>/scenes.conf`, and the sound CRC where a set declares a `sound` line |
@@ -20,8 +18,7 @@ Python runs with `uv run scripts/<name>.py`, and every MAME launch goes through 
 | `lib/mame_run.sh` | which binary runs each set, and the MAME command line every script launches (a quick unattended window, or a session to play) |
 | `lib/sound_crc.lua` | the goldens' sound check: a CRC-32 of the words the sound CPU writes to its DACs |
 | `lib/analog.lua` | holds an analog input at the value its port reads, for the goldens' `press` lines and `drive.lua` |
-| `lib/mame_src.sh` | where the MAME checkout is, and the commit it is pinned to |
-| `lib/patch_table.sh` | the patches and the MAME files each one owns |
+| `lib/mame_src.sh` | where the MAME checkout is, and the commits it is pinned to |
 | `lib/binary.sh` | prints the binary a run uses, and warns when its driver source is newer |
 | `lib/jdk.sh` | `JAVA_HOME` for the Ghidra tools |
 

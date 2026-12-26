@@ -108,7 +108,7 @@ speaks the 68000 natively.
 
 ## Logging from a driver
 
-The drivers here are written to go upstream, so they log the way MAME's C++ guide asks: `logerror`
+The drivers here are MAME drivers, so they log the way MAME's C++ guide asks: `logerror`
 for what a developer reads and `osd_printf_verbose` for what a user diagnoses, never a message at the
 default verbosity. A trace worth keeping for good, such as an unexpected write to the blit-start
 register, is one `logerror` line written once. `logerror` is only kept with `-log`, which writes
@@ -186,6 +186,6 @@ machine. What the command does not say:
   than its binary.
 - macOS's `make` compares modification times to the second. A source swapped and rebuilt within
   the same second as the previous build can leave the old object linked, and `binary.sh` cannot
-  see it either; delete the driver's `.o` before such a build. `scripts/export-patch.sh --check`
-  proves which source is in `upstream/`; comparing binaries proves nothing, since two builds of one
+  see it either; delete the driver's `.o` before such a build. `git -C upstream status` and `log`
+  say which source is in `upstream/`; comparing binaries proves nothing, since two builds of one
   source are not byte-identical.

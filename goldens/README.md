@@ -27,7 +27,7 @@ writing, and the count beside the CRC drops with it.
 
 ## Which binary they are blessed with
 
-With **ours**, never with upstream's: `upstream/wheelfir` for Wheels & Fire, Power Ball, Kong Ball
+With **ours**, never with official MAME's: `upstream/wheelfir` for Wheels & Fire, Power Ball, Kong Ball
 and the two Radical Enduro sets, and `upstream/rltennis` for the two
 Reality Tennis sets (`mame_binary_for_set` in `scripts/lib/mame_run.sh` is the table). Blessing
 against the wrong binary protects nothing, so the script states which one it is using on every run.

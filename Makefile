@@ -2,7 +2,7 @@
 # `make help` lists the targets. The romsets are not distributed: they go in run/mame_roms/ first.
 
 .PHONY: help doctor setup setup-force play fast debug stop verify goldens verify-family bless-family \
-        savestate radendurh ref disasm disasm-all ghidra-setup ghidra ghidra-export ghidra-gui patch hw-docs \
+        savestate radendurh ref disasm disasm-all ghidra-setup ghidra ghidra-export ghidra-gui hw-docs \
         test lint fmt check check-all clean distclean
 
 .DEFAULT_GOAL := help
@@ -17,7 +17,7 @@ help: ## Lists every target
 doctor: ## What this machine is missing (changes nothing)
 	./scripts/setup-mame.sh --doctor
 
-setup: ## Clones MAME at the pin, applies patches/, builds the two binaries and radendurh's ROM
+setup: ## Clones our MAME fork at the pin, builds the two binaries and radendurh's ROM
 	./scripts/setup-mame.sh
 
 setup-force: ## As setup, rebuilding the binaries
@@ -79,9 +79,6 @@ ghidra-export: ## Writes disasm/analysis.txt and disasm/listings/
 ghidra-gui: ## Opens Ghidra on the disasm/ghidra project
 	@JAVA_HOME=$$(. scripts/lib/jdk.sh && java_home_path) tools/ghidra/ghidraRun
 
-patch: ## Writes the changes in upstream/ into patches/
-	./scripts/export-patch.sh
-
 hw-docs: ## Regenerates the documentation from hardware/*.yaml
 	uv run scripts/gen-hw-docs.py
 
@@ -97,13 +94,11 @@ lint: ## ruff, mypy and shellcheck
 fmt: ## ruff format
 	uv run ruff format scripts tests
 
-check: lint test ## Before a pull request: lint, tests, the docs against their data, the patches against upstream/
+check: lint test ## Before a pull request: lint, tests, the docs against their data
 	@ls disasm/img/*.bin >/dev/null 2>&1 || ./scripts/disasm.sh
 	uv run scripts/verify-docs.py
 	uv run scripts/verify-games.py
 	uv run scripts/verify-images.py
-	./scripts/export-patch.sh --check
-	./scripts/verify-patches.sh
 
 check-all: check verify verify-family savestate ## check, plus every golden and save state (boots MAME)
 

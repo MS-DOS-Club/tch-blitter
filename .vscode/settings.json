@@ -18,7 +18,7 @@
     "*.lua": "lua"
   },
   "[cpp]": {
-    // The patches to the driver follow MAME's own style (upstream/.clang-format),
+    // The drivers follow MAME's own style (upstream/.clang-format),
     // not a style of our own. Do not force a repo formatter here.
     "editor.formatOnSave": false
   }

@@ -1,6 +1,7 @@
 # The MAME clone (several GB) and build artefacts, anchored to the root so a
 # directory of the same name elsewhere in the tree is tracked
-/upstream/
+# a clone, or a link to a checkout elsewhere
+/upstream
 build/
 tmp/
 

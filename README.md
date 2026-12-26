@@ -252,7 +252,7 @@ the files a current MAME accepts for them are the ones this repository needs. Pu
 files in `run/mame_roms/`, then:
 
 ```sh
-make setup      # clone MAME at the pinned commit, apply the patches, build
+make setup      # clone our MAME fork at the pinned commit, build
 make play       # run it (radendurh: faults fixed, music kept)
 make doctor     # what a fresh machine is missing
 ```
@@ -273,7 +273,7 @@ upstream/wheelfir -rompath run/mame_roms -verifyroms    # wheelfir, pwball, kong
 upstream/rltennis -rompath run/mame_roms -verifyroms    # rltennis, rltennisa
 ```
 
-The MAME commit everything is built and checked against is pinned in `scripts/lib/mame_src.sh`.
+The drivers live in [our MAME fork](https://github.com/Optimiza/mame), branch `scry`; the commit everything is built and checked against is pinned in `scripts/lib/mame_src.sh`.
 `make check` runs the checks. What each tool is for is in [scripts/README.md](scripts/README.md);
 the techniques for debugging these boards in MAME are in [docs/mame-techniques.md](docs/mame-techniques.md);
 how to report a fault or propose a change is in [CONTRIBUTING.md](CONTRIBUTING.md).

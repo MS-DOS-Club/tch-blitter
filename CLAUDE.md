@@ -33,24 +33,21 @@ vintage programming and arcade hardware, and says what is known, not how long it
 ## Building and running
 
 The romsets are not distributed (`README.md`, Getting started, says how to get and check them).
-`make setup` clones MAME at the commit pinned in `scripts/lib/mame_src.sh` into `upstream/`
-(gitignored), applies `patches/`, builds the two binaries and radendurh's ROM; `make doctor` says
+`make setup` clones our MAME fork (`Optimiza/mame`) at the commit pinned in
+`scripts/lib/mame_src.sh` into `upstream/` (gitignored), builds the two binaries and radendurh's ROM; `make doctor` says
 what a machine is missing; `make play` runs radendurh; `make check` and `make check-all` run the
 checks (`.claude/rules/checks.md`). `scripts/README.md` says what each tool is for.
 
-Two drivers are worked on here, and a patch is the only part of a driver that travels, since
-`upstream/` is not committed. Both are MAME's own since their changes were merged: `wheelfir.cpp`'s
-patch carries only the `radendurh` clone, and `rltennis.cpp` has no patch until it changes again:
+Two drivers are worked on here. They live in the fork, branch `scry`, and are committed there;
+`MAME_SRC` names a checkout elsewhere, and `upstream` may be a link to it.
 
-| driver | games | SUBTARGET | binary | patch |
-|--------|-------|-----------|--------|-------|
-| `tch/wheelfir.cpp` | wheelfir, pwball, kongball, radendur, radendurh | `wheelfir` | `upstream/wheelfir` | `0002-wheelfir-radendurh.patch` (and `mame.lst`) |
-| `tch/rltennis.cpp` | rltennis, rltennisa | `rltennis` | `upstream/rltennis` | none |
+| driver | games | SUBTARGET | binary |
+|--------|-------|-----------|--------|
+| `tch/wheelfir.cpp` | wheelfir, pwball, kongball, radendur, radendurh | `wheelfir` | `upstream/wheelfir` |
+| `tch/rltennis.cpp` | rltennis, rltennisa | `rltennis` | `upstream/rltennis` |
 
-Two more patches are not drivers. `0003-lua-thread-context-race.patch` fixes a race in MAME's Lua
-console thread, and `0004-gdbstub-one-thread-per-cpu.patch` makes the gdbstub serve one GDB thread
-per cpu, so a debugger reaches the sub cpu without moving the focus. `scripts/lib/patch_table.sh`
-says which MAME files each patch owns.
+The fork also carries two fixes to MAME itself: the Lua console's thread race and one GDB thread
+per cpu in the gdbstub, so a debugger reaches the sub cpu without moving the focus.
 
 ## Hardware facts
 

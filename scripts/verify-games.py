@@ -3,7 +3,7 @@
 A level says what can be trusted: `verified` (read from a binary or MAME's code), `external` (an
 outside source, named in `sources`) or `unknown` (said, not filled in). This checks:
 
-- verified states: `mame_status` against the set's `GAME(...)` flags in stock MAME at the pinned
+- verified states: `mame_status` against the set's `GAME(...)` flags in stock MAME at the upstream
   commit, `mame_status_baseline` against them at the `mame_baseline` commit (fetched into the
   clone when it is not there), `driver_status` against this repository's driver;
 - verified years and manufacturers against the driver's `GAME(...)` macro, and an `unknown` one
@@ -60,10 +60,10 @@ def game_macro(machine: str) -> str | None:
     return None
 
 
-def pinned_commit() -> str | None:
-    """The pin, read from the one file that declares it, never repeated here."""
+def upstream_commit() -> str | None:
+    """The official MAME commit, read from the one file that declares it, never repeated here."""
     pin = re.search(
-        r'^MAME_PINNED_COMMIT="([0-9a-f]{40})"', MAME_SRC_LIB.read_text(encoding="utf-8"), re.M
+        r'^MAME_UPSTREAM_COMMIT="([0-9a-f]{40})"', MAME_SRC_LIB.read_text(encoding="utf-8"), re.M
     )
     return pin.group(1) if pin else None
 
@@ -230,7 +230,7 @@ def main() -> int:
 
         against_of: dict[str, str | None] = {"driver_status": macro}
         for what, commit, where in (
-            ("mame_status", pinned_commit(), "the pin"),
+            ("mame_status", upstream_commit(), "the upstream commit"),
             ("mame_status_baseline", baseline, "the baseline"),
         ):
             stock = stock_macros(commit)

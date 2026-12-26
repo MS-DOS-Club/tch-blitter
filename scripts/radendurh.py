@@ -46,8 +46,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 TABLE = ROOT / "hardware" / "radendurh.yaml"
-# the driver as the checkout holds it, patched (MAME_SRC, else upstream/); export-patch.sh --check
-# and verify-patches.sh say it is what patches/ carries
+# the driver as the checkout holds it (MAME_SRC, else upstream/)
 MAME_SRC = Path(os.environ.get("MAME_SRC") or ROOT / "upstream")
 DRIVER = MAME_SRC / "src" / "mame" / "tch" / "wheelfir.cpp"
 ROMS = ROOT / "run" / "mame_roms"

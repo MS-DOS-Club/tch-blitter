@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# setup-mame.sh -- builds this repository's MAME: clones MAME at the pinned commit into upstream/,
-# applies patches/, builds one binary per driver (wheelfir for wheelfir, pwball, kongball, radendur
+# setup-mame.sh -- builds this repository's MAME: clones our MAME fork at the pinned commit into
+# upstream/, builds one binary per driver (wheelfir for wheelfir, pwball, kongball, radendur
 # and radendurh, rltennis for rltennis and rltennisa), builds radendurh's ROM from the radendur
 # dump, and checks every binary lists its sets. Run again, it skips what is done.
 #
@@ -12,7 +12,7 @@
 # The romsets are not distributed: they go in run/mame_roms/ first (README, Getting started).
 set -euo pipefail
 
-MAME_REPO="https://github.com/mamedev/mame"
+MAME_REPO="https://github.com/Optimiza/mame"
 # <subtarget>:<source>:<sets its binary lists>
 MAME_TARGETS="wheelfir:src/mame/tch/wheelfir.cpp:wheelfir,pwball,kongball,radendur,radendurh
 rltennis:src/mame/tch/rltennis.cpp:rltennis,rltennisa"
@@ -64,7 +64,7 @@ doctor() {
         miss "the checkout (make setup clones it)"
     else
         local head target bin
-        if head=$(pinned_commit_state "$MAME_SRC"); then ok "at the pinned commit ${MAME_PINNED_COMMIT:0:12}"
+        if head=$(pinned_commit_state "$MAME_SRC"); then ok "holds the pinned commit ${MAME_PINNED_COMMIT:0:12}"
         else miss "the pinned commit: it is at ${head:-nothing}, not ${MAME_PINNED_COMMIT:0:12}"; fi
         while IFS=: read -r target _ sets; do
             bin=$(target_bin "$target")
@@ -105,21 +105,8 @@ clone() {
     clone_pinned "$MAME_REPO" "$MAME_SRC" || die "the clone failed"
 }
 
-apply_patches() {
-    local p
-    for p in "$PROJECT_DIR"/patches/*.patch; do
-        if git -C "$MAME_SRC" apply --check "$p" 2>/dev/null; then
-            info "applying $(basename "$p")"; git -C "$MAME_SRC" apply "$p"; PATCHED=1
-        elif git -C "$MAME_SRC" apply --reverse --check "$p" 2>/dev/null; then
-            info "$(basename "$p") already applied"
-        else
-            die "$(basename "$p") does not apply. In the checkout make setup made: git -C '$MAME_SRC' checkout . and git -C '$MAME_SRC' clean -n src, which lists the files an older patch created; remove those, then run again"
-        fi
-    done
-}
-
 # lists_sets <binary> <set,set,...> -- the binary exists and lists every set: one built before a
-# set was added or renamed fails it (a driver edit that keeps the sets is what PATCHED catches)
+# set was added or renamed fails it (after a driver change that keeps the sets, --force)
 lists_sets() {
     local set
     [ -x "$1" ] && [ -n "$2" ] || return 1
@@ -133,7 +120,7 @@ build() {
     jobs="${JOBS:-$(getconf _NPROCESSORS_ONLN 2>/dev/null || echo 4)}"
     while IFS=: read -r target source sets; do
         bin=$(target_bin "$target")
-        if [ "$FORCE" != 1 ] && [ "$PATCHED" != 1 ] && lists_sets "$bin" "$sets"; then info "$(basename "$bin") already built (--force rebuilds)"; continue; fi
+        if [ "$FORCE" != 1 ] && lists_sets "$bin" "$sets"; then info "$(basename "$bin") already built (--force rebuilds)"; continue; fi
         info "building $(basename "$bin") with $jobs jobs (a long build the first time)"
         # REGENIE=1: a SUBTARGET's filtered driver list is cached, and a stale one builds a binary
         # without the machine and without a warning; stdin from /dev/null, or a make that reads it
@@ -154,7 +141,7 @@ validate() {
     info "ready: make play runs radendurh, make check runs the checks"
 }
 
-FORCE=0; DOCTOR=0; ASSUME_YES=0; PATCHED=0
+FORCE=0; DOCTOR=0; ASSUME_YES=0
 for arg in "$@"; do
     case "$arg" in
         --doctor) DOCTOR=1 ;;
@@ -173,7 +160,6 @@ if [ "$DOCTOR" = 1 ]; then
 fi
 [ -f run/mame_roms/radendur.zip ] || die "run/mame_roms/radendur.zip is missing: the romsets go there first (README, Getting started)"
 [ -d "$MAME_SRC/.git" ] || clone
-apply_patches
 build
 info "building run/mame_roms/radendurh.zip from the dump"
 uv run scripts/radendurh.py || die "the radendurh ROM could not be built"

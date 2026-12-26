@@ -15,13 +15,13 @@ then is information about the fix.
 ## Driver work
 
 - The two drivers are this repository's: `upstream/src/mame/tch/wheelfir.cpp` and `rltennis.cpp`,
-  carried by `patches/`. Before touching `wheelfir.cpp`, re-read
+  committed on `scry` in the MAME fork. Before touching `wheelfir.cpp`, re-read
   `docs/boards/wheels-and-fire-board.md`, and keep `rltennis.cpp` open as the blitter's reference
   (not the video model's: it is a much smaller board).
 - Rebuild only the driver touched: `cd upstream && make SUBTARGET=<subtarget>
   SOURCES="src/mame/tch/<driver>.cpp" REGENIE=1 -j<cores>`, where the subtarget is `wheelfir` or
   `rltennis`. Without `REGENIE=1` a stale driver list can build a
-  binary without the machine, silently. Then `make patch`.
+  binary without the machine, silently. Then commit in the fork and move the pin.
 - The gate is the observed state, captured as goldens: a change that does not move the game forward,
   or breaks another set of the driver, is suspect.
 - Instrument before supposing: the gdbstub (`make debug`, the 68000 is supported natively) and the
@@ -29,16 +29,12 @@ then is information about the fix.
   instrument a run without being misled (the debugger from Lua and the six things a breakpoint
   needs, unattended runs, the cfg traps) is `docs/mame-techniques.md`: read it before the first
   harness.
-- `wheelfir.cpp` and `rltennis.cpp` are MAME's own, so
-  a change to either driver is written as MAME reviews it, from the first line. MAME's rules are
-  `docs/source/contributing/cxx.rst` in `upstream/`; before a pull request is opened or amended,
-  the `mame-review` skill (https://github.com/rb6502/mame-ai-tips/tree/master/mame-review)
-  reviews it from `upstream/`, whose patches sit uncommitted on the pinned commit, so its paths
-  mode reads them as the change: `src/mame/tch/rltennis.cpp` for Reality Tennis's pull request,
-  `src/mame/tch/wheelfir.cpp` and `src/mame/mame.lst` for the `radendurh` clone, never the Lua and gdbstub
-  patches, which are not proposed with them. The drafts of the pull request
-  texts go through its submission step too. `srcclean` is built from `src/tools/` before it, or
-  that check comes back skipped, and a `DEBUG=1` build runs without an assertion firing.
+- `wheelfir.cpp` and `rltennis.cpp` are MAME's own, so a change to either driver is written as MAME
+  reviews it, from the first line. MAME's rules are `docs/source/contributing/cxx.rst` in
+  `upstream/`; the `mame-review` skill (https://github.com/rb6502/mame-ai-tips/tree/master/mame-review)
+  reviews the change from `upstream/` before it is committed. `srcclean` is built from `src/tools/`
+  before it, or that check comes back skipped, and a `DEBUG=1` build runs without an assertion
+  firing. The changes are not proposed to official MAME.
 - What a core developer tidied by hand in the merged `wheelfir.cpp`, after the skill had passed it,
   is written that way from the start: `using std::swap; swap(a, b);`; an endless loop left by
   `break` as `while (true) { }`, never `do { } while (true);`; `<bit>` over bit tricks
