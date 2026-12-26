@@ -29,13 +29,13 @@ then is information about the fix.
   instrument a run without being misled (the debugger from Lua and the six things a breakpoint
   needs, unattended runs, the cfg traps) is `docs/mame-techniques.md`: read it before the first
   harness.
-- `wheelfir.cpp` and `rltennis.cpp` are MAME's own and the `radendurh` clone is proposed to it, so
+- `wheelfir.cpp` and `rltennis.cpp` are MAME's own, so
   a change to either driver is written as MAME reviews it, from the first line. MAME's rules are
   `docs/source/contributing/cxx.rst` in `upstream/`; before a pull request is opened or amended,
   the `mame-review` skill (https://github.com/rb6502/mame-ai-tips/tree/master/mame-review)
   reviews it from `upstream/`, whose patches sit uncommitted on the pinned commit, so its paths
   mode reads them as the change: `src/mame/tch/rltennis.cpp` for Reality Tennis's pull request,
-  `src/mame/tch/wheelfir.cpp` and `src/mame/mame.lst` for the clone's, never the Lua and gdbstub
+  `src/mame/tch/wheelfir.cpp` and `src/mame/mame.lst` for the `radendurh` clone, never the Lua and gdbstub
   patches, which are not proposed with them. The drafts of the pull request
   texts go through its submission step too. `srcclean` is built from `src/tools/` before it, or
   that check comes back skipped, and a `DEBUG=1` build runs without an assertion firing.
